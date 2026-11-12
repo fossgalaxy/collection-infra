@@ -1,23 +1,23 @@
 ---
 
-- name: Ensure EPEL is enabled
+- name: install | Ensure EPEL is enabled
   become: true
   ansible.builtin.dnf:
     name: epel-release
     state: present
 
-- name: Ensure Podman is available
+- name: install | Ensure Podman is available
   become: true
   ansible.builtin.dnf:
     name:
       - podman
     state: present
 
-- name: Copy configuration to host
+- name: install | Copy configuration to host
   become: true
   when: container_host_conf_enabled | bool
   block:
-    - name: Ensure drop directory exists
+    - name: install | Ensure drop directory exists
       ansible.builtin.file:
         path: "{{ container_host_conf_dir }}"
         state: directory
@@ -25,11 +25,12 @@
         group: root
         mode: "0755"
 
-    - name: Copy templated podman configuration to host
+    - name: install | Copy templated podman configuration to host
       ansible.builtin.template:
         src: "ansible.conf.j2"
         dest: "{{ container_host_conf_path }}"
         owner: root
         group: root
         mode: "0644"
-
+      notify:
+        - Restart container engine

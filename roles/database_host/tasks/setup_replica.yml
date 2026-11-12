@@ -17,5 +17,3 @@
   when: postgres_is_standby
   notify:
     - Restart PostgreSQL
-
-

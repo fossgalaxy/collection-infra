@@ -6,7 +6,11 @@ argument_specs:
       - Deploys Podman as a systemd-managed service.
     options:
       # ---- Core ----
-      podman_socket:
+      container_host_socket:
+        short_description: The location of the container engine socket
         type: str
-      podman_bind_dir:
+        default: /run/podman/podman.sock
+      container_host_bind_root:
+        short_description: The location for directories created as bind mounts
         type: str
+        default: /srv/podman

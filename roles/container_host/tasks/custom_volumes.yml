@@ -1,12 +1,12 @@
 ---
 
-- name: Define SELinux context for Podman volumes
+- name: custom_volumes | Define SELinux context for Podman volumes
   become: true
   community.general.sefcontext:
     target: "{{ container_host_volume_path }}(/.*)?"
     setype: "{{ container_host_volume_setype }}"
 
-- name: Ensure Podman volume directory exists
+- name: custom_volumes | Ensure Podman volume directory exists
   become: true
   ansible.builtin.file:
     path: "{{ container_host_volume_path }}"
@@ -15,7 +15,7 @@
     group: root
     mode: "0700"
 
-- name: Restore SELinux context on Podman volume directory
+- name: custom_volumes | Restore SELinux context on Podman volume directory
   become: true
   ansible.builtin.command:
     argv:
@@ -24,7 +24,7 @@
       - "{{ container_host_volume_path }}"
   changed_when: false
 
-- name: Copy templated podman configuration to host
+- name: custom_volumes | Copy templated podman configuration to host
   become: true
   when: container_host_conf_enabled | bool
   ansible.builtin.template:
@@ -33,3 +33,5 @@
     owner: root
     group: root
     mode: "0644"
+  notify:
+    - Restart container engine

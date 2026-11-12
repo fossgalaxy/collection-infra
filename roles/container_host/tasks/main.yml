@@ -1,6 +1,8 @@
 ---
 
-- include_tasks: install.yml
+- name: Instal podman
+  include_tasks: install.yml
 
-- include_tasks: custom_volumes.yml
+- name: Manage custom volume location
   when: container_host_volume_path is defined
+  include_tasks: custom_volumes.yml

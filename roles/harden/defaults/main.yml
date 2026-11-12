@@ -28,10 +28,10 @@ harden_aide_aide_db: "/etc/aide.db"
 
 # Disable odd/unused stuff
 harden_disable_odd_protos: true
-harden_odd_protos: [ 'atm', 'can', 'firewire-core', 'sctp', 'tipc', 'rds', 'dccp']
+harden_odd_protos: ['atm', 'can', 'firewire-core', 'sctp', 'tipc', 'rds', 'dccp']
 
 harden_disable_odd_fs: true
-harden_odd_fs: [ 'cramfs', 'freevxfs', 'hfs', 'hfsplus', 'jffs2', 'udf', 'usb-storage']
+harden_odd_fs: ['cramfs', 'freevxfs', 'hfs', 'hfsplus', 'jffs2', 'udf', 'usb-storage']
 
 # Disable bluetooth (probably not required on servers)
 harden_disable_bluetooth: true
@@ -66,7 +66,6 @@ harden_sysctl_opts:
   net.ipv4.tcp_syncookies: 1
   net.ipv4.conf.all.send_redirects: 0
   net.ipv4.conf.default.send_redirects: 0
-  
 
 # Harden password policies
 harden_pwquality: true

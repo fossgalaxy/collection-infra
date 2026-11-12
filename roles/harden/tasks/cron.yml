@@ -27,7 +27,7 @@
   loop:
     - /etc/at.allow
     - /etc/cron.allow
-    
+
 - name: Ensure cron deny files are missing
   become: true
   ansible.builtin.file:

@@ -4,7 +4,7 @@
   import_tasks: sshd.yml
   when: harden_sshd | bool
   tags: [harden, sshd]
-  
+
 - name: Configure AIDE
   import_tasks: aide.yml
   when: harden_aide | bool
@@ -14,7 +14,7 @@
   import_tasks: cron.yml
   when: harden_cron | bool
   tags: [harden, cron]
-  
+
 - name: Disable network modules
   when: harden_disable_odd_protos | bool
   become: true
@@ -24,7 +24,7 @@
         blacklist {{ item }}
     dest: /etc/modprobe.d/{{ item }}-blacklist.conf
   loop: "{{ harden_odd_protos }}"
-  
+
 - name: Disable fs modules
   when: harden_disable_odd_fs | bool
   become: true
@@ -33,7 +33,7 @@
         install {{ item }} /bin/false
     dest: /etc/modprobe.d/{{ item }}-blacklist.conf
   loop: "{{ harden_odd_fs }}"
-  
+
 - name: Ensure bluetooth is disabled
   when: harden_disable_bluetooth | bool
   become: true
@@ -42,7 +42,7 @@
     enabled: false
     masked: true
     state: stopped
-    
+
 - name: Harden sysctl settings
   when: harden_sysctl | bool
   ansible.posix.sysctl:
@@ -52,7 +52,7 @@
     state: present
     reload: true
   loop: "{{ harden_sysctl_opts | dict2items }}"
-  
+
 - name: Ensure password hardening is applied
   when: "{{ harden_pwquality | bool }}"
   ansible.builtin.template:
@@ -61,7 +61,7 @@
     mode: '0644'
     owner: root
     group: root
-    
+
 - name: Harden shell profile settings
   when: harden_profile | bool
   become: true

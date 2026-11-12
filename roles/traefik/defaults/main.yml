@@ -7,7 +7,7 @@ traefik_podman_socket: "{{ podman_socket | default('/run/podman/podman.sock') }}
 # firewalld integration
 traefik_manage_firewalld: true
 
-# traefik oci image
+# traefik OCI image
 traefik_tag: "latest"
 traefik_image: "docker.io/library/traefik:{{traefik_tag}}"
 traefik_service: "traefik"
@@ -17,7 +17,7 @@ traefik_network: "{{ traefik_service }}"
 traefik_dashboard: false
 
 # directories
-traefik_dir: "/srv/podman/{{ traefik_service }}"
+traefik_dir: "{{ container_host_bind_root | default('/srv/podman/'}}{{ traefik_service }}"
 traefik_dir_dynamic: "{{ traefik_dir }}/dynamic"
 traefik_conf: "{{ traefik_dir }}/traefik.yml"
 
@@ -41,7 +41,7 @@ traefik_https_path: "{{ traefik_systemd_dir}}/{{ traefik_https_socket }}"
 traefik_https_proxies: "{{ traefik_http_proxies }}"
 
 # TLS integration
-#traefik_https_provider: ""
+# traefik_https_provider: ""
 traefik_https_hostname: "{{ inventory_hostname }}"
 traefik_https_certificates:
   - hostname: "{{ traefik_https_hostname }}"

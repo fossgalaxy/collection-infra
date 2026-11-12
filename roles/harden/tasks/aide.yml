@@ -21,7 +21,7 @@
       - aide
       - "--init"
     creates: /etc/aide.db.new
-      
+
 - name: Ensure that the AIDE db is setup
   become: true
   ansible.builtin.copy:

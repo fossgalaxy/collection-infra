@@ -1,14 +1,16 @@
 ---
 
-podman_socket: "/run/podman/podman.sock"
+container_host_socket: "/run/podman/podman.sock"
 
 # where should we keep bind-mounts?
-podman_bind_dir: "/srv/podman/"
+container_host_bind_root: "/srv/podman/"
 
 ##
 # Table: Engine
 # defaults below taken from containers.conf.5
 ##
+
+container_host_service: podman
 
 container_host_conf_enabled: false
 container_host_conf_dir: "/etc/containers/containers.conf.d"

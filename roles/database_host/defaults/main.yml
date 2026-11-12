@@ -49,8 +49,8 @@ postgres_firewalld: true
 postgres_freeipa: false
 
 # admin account for interacting with freeipa (if enabled)
-postgres_freeipa_admin_user: "{{ ipaadmin_principal|default('admin') }}"
-postgres_freeipa_admin_pass: "{{ ipaadmin_password|default('') }}"
+postgres_freeipa_admin_user: "{{ ipaadmin_principal | default('admin') }}"
+postgres_freeipa_admin_pass: "{{ ipaadmin_password | default('') }}"
 
 postgres_freeipa_realm: ""
 postgres_gss_service: "postgres/{{ inventory_hostname }}"

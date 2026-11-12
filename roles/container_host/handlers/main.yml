@@ -1,8 +1,7 @@
 ---
 
-- name: Restart podman
+- name: Restart container engine
   become: true
   ansible.builtin.service:
-    name: podman
+    name: "{{ container_host_service }}"
     state: restarted
-
