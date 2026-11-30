@@ -71,15 +71,15 @@
     - Restart traefik
 
 - name: Ensure proxy container exists
-  become: true
-  containers.podman.podman_container:
-    name: "{{ traefik_service }}"
-    image: "{{ traefik_image }}"
-    state: quadlet
-    volumes: "{{ traefik_volumes + traefik_extra_volumes }}"
-    network:
+  ansible.builtin.include_role:
+    name: fossgalaxy.infra.container_service
+  vars:
+    container_service_name: "{{ traefik_service }}"
+    container_service_image: "{{ traefik_image }}"
+    container_service_volumes: "{{ traefik_volumes + traefik_extra_volumes }}"
+    container_service_networks:
       - "{{ traefik_network }}.network"
-    quadlet_options:
+    container_service_quadlet_options:
       - "SecurityLabelDisable=true"
       - "NoNewPrivileges=true"
       - "ReadOnly=true"
@@ -88,8 +88,6 @@
         [Unit]
         Requires=podman.socket
         After=podman.socket
-  notify:
-    - Restart traefik
 
 - name: Ensure http socket service is enabled
   become: true

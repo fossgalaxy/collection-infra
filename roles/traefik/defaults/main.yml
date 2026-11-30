@@ -17,7 +17,7 @@ traefik_network: "{{ traefik_service }}"
 traefik_dashboard: false
 
 # directories
-traefik_dir: "{{ container_host_bind_root | default('/srv/podman/'}}{{ traefik_service }}"
+traefik_dir: "{{ container_host_bind_root | default('/srv/podman/') }}{{ traefik_service }}"
 traefik_dir_dynamic: "{{ traefik_dir }}/dynamic"
 traefik_conf: "{{ traefik_dir }}/traefik.yml"
 
