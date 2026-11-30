@@ -1,0 +1,29 @@
+---
+container_service_engine: podman
+
+container_service_name: ""
+container_service_image: ""
+# String or list; omitted from the container when empty.
+container_service_command: ""
+
+# Final, already-merged values (the app role combines its *_extra_* hooks).
+container_service_env: {}
+container_service_labels: {}
+container_service_ports: []
+container_service_volumes: [] # mount strings, e.g. "x_data.volume:/data:Z"
+container_service_secrets: [] # mount strings, e.g. "x_pass,type=env,target=PASS"
+container_service_quadlet_options: []
+
+# Things to create before the container.
+container_service_volumes_create: [] # volume names
+
+# container secrets
+container_service_secrets_create: {}
+container_service_secrets_force: false
+
+# Optional database. See meta/argument_specs.yml for the keys.
+container_service_db: {}
+
+# Optional derived image: {name: "...", container_file: "..."}
+#container_service_build: {}
+

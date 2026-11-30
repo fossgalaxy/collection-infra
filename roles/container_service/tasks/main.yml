@@ -1,0 +1,45 @@
+---
+
+- name: container_service | Assert database settings are complete
+  ansible.builtin.assert:
+    that:
+      - container_service_db[item] is string
+      - container_service_db[item] | length > 0
+    fail_msg: "container_service_db.{{ item }} must be a non-empty string"
+  loop: >-
+    {{
+      ['host', 'name', 'user', 'password', 'secret']
+      + (['owner'] if __container_service_db_managed | bool else [])
+    }}
+  loop_control:
+    label: "{{ item }}"
+  when: __container_service_db_enabled | bool
+ 
+- name: container_service | Assert every secret has a value
+  ansible.builtin.assert:
+    that:
+      - item.value is string
+      - item.value | length > 0
+    fail_msg: "Secret '{{ item.key }}' is empty"
+  loop: "{{ __container_service_secrets_all | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+ 
+- name: container_service | Ensure database exists
+  ansible.builtin.include_role:
+    name: fossgalaxy.infra.postgres_db
+    tasks_from: ensure_db.yml
+    apply:
+      no_log: true
+  vars:
+    pg_host: "{{ __container_service_db_inventory_host }}"
+    pg_db: "{{ container_service_db.name }}"
+    pg_owner: "{{ container_service_db.owner }}"
+    pg_app_user: "{{ container_service_db.user }}"
+    pg_app_password: "{{ container_service_db.password }}"
+    pg_app_inherits_owner: "{{ container_service_db.app_inherits_owner | bool | default(true) }}"
+    pg_remote: "{{ container_service_db.remote | default(false) }}"
+  when: __container_service_db_managed | bool
+ 
+- name: container_service | Run engine tasks
+  ansible.builtin.include_tasks: "engine_{{ container_service_engine }}.yml"

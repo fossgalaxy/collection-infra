@@ -1,0 +1,76 @@
+---
+argument_specs:
+  main:
+    short_description: Run one container as a service (podman quadlet engine)
+    description:
+      - Creates volumes and podman secrets, optionally provisions a Postgres
+        database and builds a derived image, writes the quadlet unit, then
+        reloads systemd and (re)starts the service if anything changed.
+    options:
+      container_service_engine:
+        type: str
+        default: podman
+        choices: [podman]
+      container_service_name:
+        type: str
+        required: true
+      container_service_image:
+        type: str
+        required: true
+      container_service_command:
+        type: raw
+        default: ""
+      container_service_env:
+        type: dict
+        default: {}
+      container_service_labels:
+        type: dict
+        default: {}
+      container_service_volumes:
+        type: list
+        elements: str
+        default: []
+      container_service_secrets:
+        type: list
+        elements: str
+        default: []
+      container_service_quadlet_options:
+        type: list
+        elements: str
+        default: []
+      container_service_volumes_create:
+        type: list
+        elements: str
+        default: []
+      container_service_secrets_create:
+        type: dict
+        no_log: true
+        default: {}
+      container_service_secrets_force:
+        type: bool
+        default: false
+      container_service_db:
+        type: dict
+        default: {}
+        options:
+          enabled:
+            type: bool
+            default: false
+            description: Create the DB password secret (and require the fields below).
+          managed:
+            type: bool
+            default: false
+            description: Also create the database and users via fossgalaxy.infra.postgres_db.
+          host: {type: str}
+          name: {type: str}
+          owner: {type: str, description: Required when managed.}
+          user: {type: str}
+          password: {type: str, no_log: true}
+          remote: {type: raw, default: false}
+          secret: {type: str, description: Name of the podman secret to hold the password.}
+      container_service_build:
+        type: dict
+        required: false
+        options:
+          name: {type: str, required: true}
+          container_file: {type: str, required: true}

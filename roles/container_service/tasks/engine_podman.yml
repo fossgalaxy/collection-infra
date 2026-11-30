@@ -1,0 +1,61 @@
+---
+- name: engine_podman | Ensure volumes exist
+  become: true
+  containers.podman.podman_volume:
+    name: "{{ item }}"
+    state: quadlet
+  loop: "{{ container_service_volumes_create }}"
+  register: __cs_volumes
+
+- name: engine_podman | Ensure secrets exist
+  become: true
+  no_log: true
+  containers.podman.podman_secret:
+    name: "{{ item.key }}"
+    data: "{{ item.value }}"
+    state: present
+    force: "{{ container_service_secrets_force }}"
+  loop: "{{ __container_service_secrets_all | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+  register: __cs_secrets
+
+- name: engine_podman | Build derived image
+  become: true
+  containers.podman.podman_image:
+    name: "{{ container_service_build.name }}"
+    state: build
+    build:
+      container_file: "{{ container_service_build.container_file }}"
+  when: container_service_build is defined
+  register: __cs_image
+
+- name: engine_podman | Ensure container exists
+  become: true
+  containers.podman.podman_container:
+    name: "{{ container_service_name }}"
+    image: "{{ container_service_image }}"
+    state: quadlet
+    command: "{{ container_service_command | default(omit, true) }}"
+    env: "{{ container_service_env }}"
+    secrets: "{{ container_service_secrets }}"
+    volumes: "{{ container_service_volumes }}"
+    label: "{{ container_service_labels }}"
+    quadlet_options: "{{ container_service_quadlet_options }}"
+  register: __cs_container
+
+- name: engine_podman | Work out whether anything changed
+  ansible.builtin.set_fact:
+    __cs_changed: >-
+      {{
+        (__cs_volumes.changed | default(false))
+        or (__cs_secrets.changed | default(false))
+        or (__cs_image.changed | default(false))
+        or (__cs_container.changed | default(false))
+      }}
+
+- name: engine_podman | Reload systemd
+  become: true
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+  when: __cs_changed | bool

@@ -1,0 +1,27 @@
+---
+__container_service_db_enabled: "{{ container_service_db.enabled | default(false) | bool }}"
+__container_service_db_managed: "{{ container_service_db.managed | default(false) | bool }}"
+
+# these really mean _inventory host_
+__container_host_aliases: ['host.containers.internal', 'host.docker.internal', 'localhost', '127.0.0.1', '::1']
+
+__container_service_db_inventory_host: >-
+  {{
+    container_service_db.inventory_host
+    | default(
+      inventory_hostname
+      if (container_service_db.host | default('')) in __container_host_aliases
+      else container_service_db.host | default(''),
+      true
+    )
+  }}
+
+# The DB password secret is added here so apps don't have to special-case it.
+__container_service_secrets_all: >-
+  {{
+    container_service_secrets_create
+    | combine(
+        {container_service_db.secret: container_service_db.password}
+        if __container_service_db_enabled | bool else {}
+      )
+  }}
